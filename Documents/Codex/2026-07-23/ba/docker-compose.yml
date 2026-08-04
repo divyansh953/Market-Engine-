@@ -1,0 +1,15 @@
+services:
+  market-engine:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MARKET_DATABASE_PATH: /data/market-engine.db
+      MARKET_ENV: production
+      MARKET_API_KEY: ${MARKET_API_KEY:?Set MARKET_API_KEY in your deployment environment}
+      MARKET_CORS_ORIGINS: ${MARKET_CORS_ORIGINS:-}
+    volumes:
+      - market-data:/data
+    restart: unless-stopped
+volumes:
+  market-data:
