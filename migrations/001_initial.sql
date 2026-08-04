@@ -1,0 +1,4 @@
+-- Canonical schema is embedded in src/market_engine/db.py for zero-config local use.
+-- Apply the same DDL through your PostgreSQL migration system before enabling multiple workers.
+-- PostgreSQL production additions: NUMERIC(20,4) money columns, UUID ids, row locks,
+-- a transactional outbox relay, and a fenced distributed player lease.
